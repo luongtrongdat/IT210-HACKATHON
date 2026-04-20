@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>add_course</title>
+</head>
+<body>
+    <form th:action="@{/save}" th:object="${course}" method="post">
+        <label>Course Name</label>
+        <input type="text" th:field="*{courseName}" required maxlength="100"/>
+        <br>
+        <label>Instructor</label>
+        <input type="text" th:field="*{instructor}" required/>
+        <br>
+        <label>Duration</label>
+        <input type="text" th:field="*{duration}" min="1" max="500"/>
+        <br>
+        <label>Thumbnail:</label>
+        <input type="text" th:field="*{thumbnail}"/>
+        <br>
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>
